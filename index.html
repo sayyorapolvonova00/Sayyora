@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=Lato&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">К содержимому</a>
@@ -30,6 +30,7 @@
   <div class="lang" role="group" aria-label="Язык / Til">
     <button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button>
   </div>
+  <a class="tel" data-tel hidden><svg aria-hidden="true"><use href="#i-tel"/></svg><span></span></a>
   <a class="btn small" href="#contact" data-i="order">Заказать уборку</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню / Menyu"><i></i><i></i></button>
 </header>
@@ -130,6 +131,7 @@
     <label for="note"><span data-i="f_c">Комментарий</span><textarea id="note" rows="2" data-ph="f_cp" placeholder="Например: диван и два ковра, есть пятна"></textarea></label>
     <button class="btn" type="submit" data-i="send">Отправить в WhatsApp</button>
     <p class="msg" id="msg" role="status"></p>
+    <a class="btn ghost call" data-tel hidden><svg aria-hidden="true"><use href="#i-tel"/></svg><b data-i="call">Позвонить</b><span></span></a>
   </form>
 </section>
 </main>
@@ -142,6 +144,7 @@
 </footer>
 
 <svg hidden>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3.500h3.600l1.700 4.600-2.200 1.700a13 13 0 0 0 6.100 6.100l1.700-2.200 4.600 1.700V19a1.700 1.700 0 0 1-1.800 1.700A15.700 15.700 0 0 1 3.300 5.300 1.700 1.700 0 0 1 5 3.500z"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="drag" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.600 18.800zM8.500 10.500h7M8.500 13.500h4"/></symbol>
@@ -149,7 +152,7 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2c.8 6.500 3.500 9.200 10 10-6.500.8-9.200 3.500-10 10-.8-6.500-3.500-9.200-10-10 6.500-.8 9.200-3.500 10-10z"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3zM8.500 14l2.500 2.500 4.500-4.500"/></symbol>
 </svg>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

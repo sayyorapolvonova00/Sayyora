@@ -27,7 +27,7 @@ const uz = {
   h_h:'Qanday ishlaymiz', h1t:'Bizga yozasiz', h1p:'Quyidagi shaklni to‘ldiring, ariza WhatsApp’da ochiladi', h2t:'Tafsilotlarni kelishamiz', h2p:'Maydon, ishlar ro‘yxati, narx va vaqtni aniqlaymiz',
   h3t:'Tozalaymiz', h3p:'O‘z bug‘ tozalagichimiz bilan kelamiz', h4t:'Ishni qabul qilasiz', h4p:'Xonalarni birga ko‘rib chiqamiz',
   rv_h:'Mijozlar fikri', f_h:'Uyingiz uchun narxni hisoblaymiz', f_s:'Nima qilish kerak', f_a:'Maydon', f_n:'Ismingiz', f_d:'Tuman yoki manzil', f_c:'Izoh',
-  f_cp:'Masalan: divan va ikkita gilam, dog‘lar bor', send:'WhatsApp’ga yuborish', foot:'Toshkentda tozalash va kimyoviy tozalash',
+  f_cp:'Masalan: divan va ikkita gilam, dog‘lar bor', send:'WhatsApp’ga yuborish', call:'Qo‘ng‘iroq qilish', foot:'Toshkentda tozalash va kimyoviy tozalash',
   title:'Aura Cleaning: Toshkentda tozalash xizmati', noprice:'Narx hisob-kitobdan keyin', price:p => p + ' so‘mdan',
   e1:'Kamida bitta xizmatni tanlang.', e2:'Ismingizni yozing.', e3:'WhatsApp raqami hali ulanmagan. Uni config.js faylida ko‘rsating.',
   hi:'Assalomu alaykum! Tozalash narxini hisoblab bering.', m2:'m²'
@@ -40,6 +40,9 @@ $$('[data-i]').forEach(e => ru[e.dataset.i] ??= e.textContent);
 let lang = 'ru', T = ru;
 const picked = () => $$('#chips :checked').map(i => i.value);
 const phone = String(C.whatsapp || '').replace(/\D/g, '');
+const tel = String(C.phone || '').replace(/\D/g, '');
+const pretty = '+' + tel.replace(/^(998)(\d\d)(\d{3})(\d\d)(\d\d)$/, '$1 $2 $3 $4 $5');
+if (tel) $$('[data-tel]').forEach(a => { a.href = 'tel:+' + tel; a.hidden = false; a.querySelector('span').textContent = pretty; });
 
 $('#chips').innerHTML = SERVICES.map(s => `<label for="c-${s}"><input type="checkbox" id="c-${s}" value="${s}"><span data-i="${s}"></span></label>`).join('');
 
@@ -51,6 +54,7 @@ function setLang(l) {
   lang = l === 'uz' ? 'uz' : 'ru'; T = lang === 'uz' ? uz : ru;
   document.documentElement.lang = lang; document.title = T.title;
   $$('[data-i]').forEach(e => e.textContent = T[e.dataset.i]);
+  $('.tel').setAttribute('aria-label', T.call + ' ' + pretty);
   $$('[data-ph]').forEach(e => e.placeholder = T[e.dataset.ph]);
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $$('[data-price]').forEach(e => { const p = C.prices?.[e.dataset.price]; e.textContent = p ? T.price(p.toLocaleString('ru-RU')) : T.noprice; });
@@ -82,6 +86,7 @@ $('#form').addEventListener('submit', e => {
 });
 
 const link = (href, t) => { const a = document.createElement('a'); a.href = href; a.textContent = t; a.target = '_blank'; a.rel = 'noopener'; $('#links').append(a); };
+if (tel) { link('tel:+' + tel, pretty); $('#links a').removeAttribute('target'); }
 if (phone) link('https://wa.me/' + phone, 'WhatsApp');
 if (C.instagram) link('https://instagram.com/' + C.instagram, 'Instagram');
 if (C.reviews?.length) {
